@@ -1,0 +1,26 @@
+name: Build RYU-Launcher.ipa (iOS)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios-launcher/**"
+      - ".github/workflows/build-ios-launcher.yml"
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build unsigned RYU-Launcher.ipa
+        run: |
+          chmod +x ios-launcher/build-ipa.sh
+          ./ios-launcher/build-ipa.sh
+
+      - name: Upload RYU-Launcher.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RYU-Launcher-ipa
+          path: ios-launcher/RYU-Launcher.ipa
