@@ -1,0 +1,12 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build RYU-Launcher.ipa (iOS)
+    max_build_duration: 20
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Build unsigned RYU-Launcher.ipa
+        script: |
+          chmod +x ios-launcher/build-ipa.sh
+          ./ios-launcher/build-ipa.sh
+    artifacts:
+      - ios-launcher/RYU-Launcher.ipa
